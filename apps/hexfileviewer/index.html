@@ -1,0 +1,226 @@
+<!--
+ @File index.html
+ @Author Walid Amriou
+ @Date  18/05/2024
+ @Description This file contains the main webpage of HEX File Viewer
+ 
+
+                                        =                                
+                                +++++++++++++++++                        
+                             +++++*************+++++                     
+                           ++++*******************++++                   
+                         +++#******###########******#+++                 
+                        +++*****#####+++++++#####*****+++                
+                       +++****####+++++++++++++####****+++               
+                      +++****###++++@@@@@@@@@++++###****+++              
+                      ++****###+++@@@@@@@@@@@@@+++###****++              
+                     +++****##+++@@@@@@@@@@@@@@@+++##****+++             
+                     +++***###+++@@@@@@@@@@@@@@@+++###***+++             
+                     +++***###+++@@@@@@@@@@@@@@@+++###***+++             
+                     +++****##+++@@@@@@@@@@@@@@@+++###***+++             
+                      ++****###+++@@@@@@@@@@@@@++++###***+++             
+                      +++****###++++@@@@@@@@@++++++###***+++             
+                       +++****####+++++++++++++##++###***+++             
+                        +++*****#####*+++++*#####++###***+++             
+                         =+++******###########***++###***+++             
+                           ++++******************++###***+++             
+                             =+++++***********+++++###***+++             
+                                 +++++++++++++++ ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+++             
+                                                 ++###***+=+              
+                                            
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Set the character encoding to UTF-8 -->
+	<meta charset="utf-8">   
+    <!-- Configure the viewport for responsive design by sets the width of the viewport to be equal to the device 
+         width and  the initial zoom level when the page is first loaded to 1.0-->
+	<meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <!--  Description of the web page that used by search engines to display a summary or snippet of information 
+        about the webpage in search results. -->
+    <meta name="description" content="HEX File Viewer">
+    <meta name="author" content="walidamriou">
+    <title>HEX File Viewer</title>
+    <link rel="icon" href="../assets/img/icon/favicon.ico" sizes="any">
+
+    <!--  Add Roboto Mono from Google font using "Link" to downloads the font file while rendering the rest of the page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+     body{
+        /* Set "Roboto Mono" as font style for all the elements if available; otherwise, a monospace font will be used. */
+        font-family: 'Roboto Mono', monospace; 
+        /* Set the transparency of all elements to 80% So that the colors do not appear too sharp */
+        opacity:0.8;
+        /* normalize/reset CSS of body margin and padding */
+        margin: 10px;
+        padding: 10px;
+    }
+
+  body {
+    font-family: 'Roboto Mono', monospace; 
+    background-color: #1e1e1e; /* Dark background color */
+    color: #ffffff; /* Text color */
+  }
+  #fileInput {
+    margin-bottom: 10px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 80%;
+    background-color: #333333; /* Dark background color for table */
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff; /* Text color */
+  }
+  th {
+    background-color: #555555; /* Darker background color for table header */
+  }
+  .startCode { color: rgb(238, 174, 0); }
+  .byteCount { color: rgb(138, 169, 254); }
+  .address { color: rgb(255, 123, 123); }
+  .recordType { color: orange; }
+  .recordTypeMeaning { font-weight: bold; }
+  .data { color: rgb(0, 211, 0); }
+  .checksum { color: pink; }
+  #memoryModel {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #777777;
+  }
+</style>
+</head>
+<body>
+<h2>VebVeby > HEX File Viewer</h2>
+<div id="memoryModel"></div>
+<input type="file" id="fileInput" accept=".hex">
+<table id="hexTable">
+  <thead>
+    <tr>
+      <th style="width: auto">Start Code</th>
+      <th style="width: auto">Byte Count</th>
+      <th style="width: auto">Address</th>
+      <th style="width: auto">Record Type</th>
+      <th style="width: auto">Record Type Meaning</th>
+      <th style="width: auto">Data</th>
+      <th style="width: auto">Checksum</th>
+    </tr>
+  </thead>
+  <tbody id="hexBody"></tbody>
+</table>
+
+<script>
+  document.getElementById('fileInput').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const content = e.target.result;
+        const hexView = generateHexView(content);
+        document.getElementById('hexBody').innerHTML = hexView;
+        detectMemoryModel(content);
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  function generateHexView(content) {
+    let hexView = '';
+    const lines = content.split('\n');
+
+    lines.forEach(line => {
+      if (line.trim() === '') return;
+
+      const startCode = line.substr(0, 1);
+      const byteCount = line.substr(1, 2);
+      const address = line.substr(3, 4);
+      const recordType = line.substr(7, 2);
+      const recordTypeMeaning = getRecordTypeMeaning(recordType);
+      const data = line.substr(9, line.length - 11);
+      const checksum = line.substr(line.length - 3, 2);
+
+      hexView += `
+        <tr>
+          <td class="startCode">${startCode}</td>
+          <td class="byteCount">${byteCount}</td>
+          <td class="address">${address}</td>
+          <td class="recordType">${recordType}</td>
+          <td class="recordTypeMeaning">${recordTypeMeaning}</td>
+          <td class="data">${data}</td>
+          <td class="checksum">${checksum}</td>
+        </tr>`;
+    });
+
+    return hexView;
+  }
+
+  function detectMemoryModel(content) {
+    const lines = content.split('\n');
+    let hasSegmentRecord = false;
+    let hasLinearRecord = false;
+
+    lines.forEach(line => {
+      if (line.startsWith(':02000004')) { // Check for Extended Linear Address Record
+        hasLinearRecord = true;
+      } else if (line.startsWith(':02000002')) { // Check for Extended Segment Address Record
+        hasSegmentRecord = true;
+      }
+      else if (line.startsWith(':04000005')) { // Check for Extended Linear Address Record
+        hasLinearRecord = true;
+      }
+      else if (line.startsWith(':04000003')) { // Check for Extended Segment Address Record
+        hasSegmentRecord = true;
+      }
+    });
+
+    const memoryModelElement = document.getElementById('memoryModel');
+    if (hasLinearRecord && !hasSegmentRecord) {
+      memoryModelElement.textContent = "Memory model: Linear";
+    } else if (hasSegmentRecord && !hasLinearRecord) {
+      memoryModelElement.textContent = "Memory model: Segmentation";
+    } else {
+      memoryModelElement.textContent = "Memory model: Unknown";
+    }
+  }
+
+  function getRecordTypeMeaning(recordType) {
+    // Mapping between record types and their meanings
+    const recordTypeMeanings = {
+      '00': 'Data Record',
+      '01': 'End of File Record',
+      '02': 'Extended Segment Address Record',
+      '03': 'Start Segment Address Record',
+      '04': 'Extended Linear Address Record',
+      '05': 'Start Linear Address Record'
+      // Add more record types and their meanings as needed
+    };
+
+    // Return the meaning of the record type if it exists in the mapping, otherwise return 'Unknown Record Type'
+    return recordTypeMeanings[recordType] || 'Unknown Record Type';
+  }
+</script>
+</body>
+<footer>© 2024 Walid Amriou</footer>
+</html>

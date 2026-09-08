@@ -1,0 +1,10 @@
+{
+    "apps": [
+      { "name": "DRecipe", "path": "drecipe/index.html" },
+      { "name": "Password Generator", "path": "passwordgenerator/index.html" },
+      { "name": "QR Codes Generator", "path": "qrcodegenerator/index.html" },
+      { "name": "HEX File Viewer", "path": "hexfileviewer/index.html" },
+      { "name": "Number Converter", "path": "numberconverter/index.html" }      
+    ]
+  }
+  

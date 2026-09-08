@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DRecipe</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:30px;
+}
+
+.receipt{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#222;
+    color:white;
+    padding:12px;
+    text-align:left;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+select,
+input{
+    width:100%;
+    padding:8px;
+    box-sizing:border-box;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+button{
+    border:none;
+    padding:10px 16px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.add-btn{
+    background:#28a745;
+    color:white;
+}
+
+.calc-btn{
+    background:#007bff;
+    color:white;
+}
+
+.remove-btn{
+    background:#dc3545;
+    color:white;
+}
+
+.total{
+    margin-top:25px;
+    text-align:right;
+    font-size:24px;
+    font-weight:bold;
+}
+.print-btn{
+    background:#6c757d;
+    color:white;
+}
+@media print {
+
+    body{
+        background:white;
+        padding:0;
+    }
+
+    .receipt{
+        box-shadow:none;
+        border:none;
+        max-width:100%;
+        padding:0;
+    }
+
+    .actions,
+    .remove-btn{
+        display:none !important;
+    }
+
+    h1{
+        margin-bottom:30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="receipt">
+
+    <h1>DRecipe</h1>
+<div style="margin-bottom:20px;">
+    <strong>Date:</strong>
+    <span id="invoiceDate"></span>
+</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ingredient</th>
+                <th>Weight (g)</th>
+                <th>Carbs / 100g</th>
+                <th>Total Carbs</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody id="ingredients"></tbody>
+    </table>
+
+    <div class="actions">
+        <button class="add-btn" id="addBtn">
+            + Add Ingredient
+        </button>
+
+        <button class="calc-btn" id="calcBtn">
+            Calculate
+        </button>
+    </div>
+
+    <div class="total" id="result">
+        Total Carbohydrates: 0 g
+    </div>
+
+<button class="print-btn" onclick="window.print()">
+    Print Receipt
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("invoiceDate").textContent =
+    new Date().toLocaleDateString();
+    
+let foods = [];
+
+function getCarbsPer100g(food){
+
+    if(!food?.foodNutrients) return 0;
+
+    const nutrient = food.foodNutrients.find(n =>
+        n?.nutrient?.name ===
+        "Carbohydrate, by difference"
+    );
+
+    return nutrient
+        ? Number(nutrient.amount)
+        : 0;
+}
+
+async function loadFoods(){
+
+    const response = await fetch(
+        "db/FoodData_Central_foundation_food_json_2026-04-30.json"
+    );
+
+    const data = await response.json();
+
+    foods =
+        (data.FoundationFoods || data)
+        .filter(food =>
+            food &&
+            food.description
+        )
+        .map(food => ({
+            description: food.description,
+            carbs: getCarbsPer100g(food)
+        }))
+        .sort((a,b)=>
+            a.description.localeCompare(
+                b.description
+            )
+        );
+
+    addIngredient();
+}
+
+function addIngredient(){
+
+    const tbody =
+        document.getElementById(
+            "ingredients"
+        );
+
+    const tr =
+        document.createElement("tr");
+
+    const options = foods
+        .map((food,index)=>
+            `<option value="${index}">
+                ${food.description}
+            </option>`
+        )
+        .join("");
+
+    tr.innerHTML = `
+        <td>
+            <select class="food">
+                ${options}
+            </select>
+        </td>
+
+        <td>
+            <input
+                class="weight"
+                type="number"
+                value="100"
+                min="0"
+            >
+        </td>
+
+        <td class="carbs100">
+            0
+        </td>
+
+        <td class="rowTotal">
+            0
+        </td>
+
+        <td>
+            <button
+                class="remove-btn"
+                onclick="removeRow(this)"
+            >
+                Remove
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(tr);
+
+    updateRow(tr);
+
+    tr.querySelector(".food")
+        .addEventListener(
+            "change",
+            ()=>updateRow(tr)
+        );
+
+    tr.querySelector(".weight")
+        .addEventListener(
+            "input",
+            ()=>updateRow(tr)
+        );
+}
+
+function updateRow(tr){
+
+    const foodIndex =
+        Number(
+            tr.querySelector(".food").value
+        );
+
+    const weight =
+        Number(
+            tr.querySelector(".weight").value
+        );
+
+    const food =
+        foods[foodIndex];
+
+    const carbs100 =
+        food?.carbs || 0;
+
+    const total =
+        (weight / 100) * carbs100;
+
+    tr.querySelector(".carbs100")
+        .textContent =
+        carbs100.toFixed(2);
+
+    tr.querySelector(".rowTotal")
+        .textContent =
+        total.toFixed(2);
+}
+
+function removeRow(button){
+
+    button.closest("tr").remove();
+
+    calculate();
+}
+
+function calculate(){
+
+    let total = 0;
+
+    document
+        .querySelectorAll(".rowTotal")
+        .forEach(cell => {
+
+            total +=
+                Number(cell.textContent);
+        });
+
+    document
+        .getElementById("result")
+        .textContent =
+        `Total Carbohydrates: ${total.toFixed(2)} g`;
+}
+
+document
+    .getElementById("addBtn")
+    .addEventListener(
+        "click",
+        addIngredient
+    );
+
+document
+    .getElementById("calcBtn")
+    .addEventListener(
+        "click",
+        calculate
+    );
+
+loadFoods();
+
+</script>
+
+</body>
+</html>
