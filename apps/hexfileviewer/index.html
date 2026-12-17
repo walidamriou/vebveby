@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEX file viewer · VebVeby</title>
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="../../assets/ds/src/components.css">
+  <link rel="stylesheet" href="../../assets/ds/app.css">
+  <script src="../../assets/ds/theme.js"></script>
+  <script src="../../assets/ds/pin.js"></script>
+</head>
+<body>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="../../index.html" aria-label="VebVeby"><img src="../../assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><a class="ds-button ds-button--ghost ds-button--sm vv-allapps" href="../../index.html"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span class="vv-allapps__text" data-i18n="allApps">All apps</span></a></div>
+  </div></header>
+  <main class="vv-main"><div class="ds-container">
+    <div class="ds-stack vv-compact" style="--ds-gap:var(--space-3)">
+      <div><span class="vv-titlebar"><span class="vv-appicon vv-appicon--blue"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 12l5 8M16 4l5 8-5 8M13.5 6l-3 12"/></svg></span><h1 class="ds-heading-lg vv-title" data-i18n="title">HEX file viewer</h1></span><p class="ds-body vv-intro" data-i18n="intro">Open an Intel HEX file to inspect its records.</p></div>
+      <div class="ds-field"><label class="ds-label" for="fileInput" data-i18n="file">HEX file</label><input class="ds-input" type="file" id="fileInput" accept=".hex"></div>
+      <p class="ds-badge ds-badge--blue" id="memoryModel" role="status" style="width:max-content"></p>
+      <div class="vv-compact-table vv-compact-table--tall"><table class="ds-table" id="hexTable">
+        <thead><tr><th data-i18n="h_start">Start code</th><th data-i18n="h_count">Byte count</th><th data-i18n="h_addr">Address</th><th data-i18n="h_type">Record type</th><th data-i18n="h_meaning">Meaning</th><th data-i18n="h_data">Data</th><th data-i18n="h_sum">Checksum</th></tr></thead>
+        <tbody id="hexBody" class="ds-code" style="background:none"></tbody>
+      </table></div>
+    </div>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container"><p data-i18n="footer">&copy; 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.</p></div></footer>
+<script>
+window.VV_I18N = {
+ "en": {
+  "title": "HEX file viewer",
+  "intro": "Open an Intel HEX file to inspect its records.",
+  "file": "HEX file",
+  "h_start": "Start code",
+  "h_count": "Byte count",
+  "h_addr": "Address",
+  "h_type": "Record type",
+  "h_meaning": "Meaning",
+  "h_data": "Data",
+  "h_sum": "Checksum",
+  "mmLinear": "Memory model: Linear",
+  "mmSegment": "Memory model: Segmentation",
+  "mmUnknown": "Memory model: Unknown",
+  "r00": "Data record",
+  "r01": "End of file record",
+  "r02": "Extended segment address record",
+  "r03": "Start segment address record",
+  "r04": "Extended linear address record",
+  "r05": "Start linear address record",
+  "rUnknown": "Unknown record type"
+ },
+ "fr": {
+  "title": "Visionneuse de fichiers HEX",
+  "intro": "Ouvrez un fichier Intel HEX pour inspecter ses enregistrements.",
+  "file": "Fichier HEX",
+  "h_start": "Code de début",
+  "h_count": "Nb d'octets",
+  "h_addr": "Adresse",
+  "h_type": "Type",
+  "h_meaning": "Signification",
+  "h_data": "Données",
+  "h_sum": "Somme de contrôle",
+  "mmLinear": "Modèle mémoire : linéaire",
+  "mmSegment": "Modèle mémoire : segmenté",
+  "mmUnknown": "Modèle mémoire : inconnu",
+  "r00": "Enregistrement de données",
+  "r01": "Fin de fichier",
+  "r02": "Adresse de segment étendue",
+  "r03": "Adresse de segment de départ",
+  "r04": "Adresse linéaire étendue",
+  "r05": "Adresse linéaire de départ",
+  "rUnknown": "Type inconnu"
+ },
+ "de": {
+  "title": "HEX-Datei-Viewer",
+  "intro": "Öffnen Sie eine Intel-HEX-Datei, um ihre Datensätze zu untersuchen.",
+  "file": "HEX-Datei",
+  "h_start": "Startzeichen",
+  "h_count": "Bytezahl",
+  "h_addr": "Adresse",
+  "h_type": "Satztyp",
+  "h_meaning": "Bedeutung",
+  "h_data": "Daten",
+  "h_sum": "Prüfsumme",
+  "mmLinear": "Speichermodell: linear",
+  "mmSegment": "Speichermodell: segmentiert",
+  "mmUnknown": "Speichermodell: unbekannt",
+  "r00": "Datensatz",
+  "r01": "Dateiende",
+  "r02": "Erweiterte Segmentadresse",
+  "r03": "Start-Segmentadresse",
+  "r04": "Erweiterte lineare Adresse",
+  "r05": "Start-Linearadresse",
+  "rUnknown": "Unbekannter Satztyp"
+ },
+ "ar": {
+  "title": "عارض ملفات HEX",
+  "intro": "افتح ملف Intel HEX لفحص سجلاته.",
+  "file": "ملف HEX",
+  "h_start": "رمز البداية",
+  "h_count": "عدد البايتات",
+  "h_addr": "العنوان",
+  "h_type": "نوع السجل",
+  "h_meaning": "المعنى",
+  "h_data": "البيانات",
+  "h_sum": "مجموع التحقق",
+  "mmLinear": "نموذج الذاكرة: خطي",
+  "mmSegment": "نموذج الذاكرة: مقسّم",
+  "mmUnknown": "نموذج الذاكرة: غير معروف",
+  "r00": "سجل بيانات",
+  "r01": "نهاية الملف",
+  "r02": "عنوان مقطع ممتد",
+  "r03": "عنوان مقطع البداية",
+  "r04": "عنوان خطي ممتد",
+  "r05": "عنوان خطي للبداية",
+  "rUnknown": "نوع سجل غير معروف"
+ }
+};
+</script>
+<script src="../../assets/ds/i18n.js"></script>
+<script>
+  document.getElementById('fileInput').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const content = e.target.result;
+        lastContent = content;
+        const hexView = generateHexView(content);
+        document.getElementById('hexBody').innerHTML = hexView;
+        detectMemoryModel(content);
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  function generateHexView(content) {
+    let hexView = '';
+    const lines = content.split('\n');
+
+    lines.forEach(line => {
+      if (line.trim() === '') return;
+
+      const startCode = line.substr(0, 1);
+      const byteCount = line.substr(1, 2);
+      const address = line.substr(3, 4);
+      const recordType = line.substr(7, 2);
+      const recordTypeMeaning = getRecordTypeMeaning(recordType);
+      const data = line.substr(9, line.length - 11);
+      const checksum = line.substr(line.length - 3, 2);
+
+      hexView += `
+        <tr>
+          <td class="startCode">${startCode}</td>
+          <td class="byteCount">${byteCount}</td>
+          <td class="address">${address}</td>
+          <td class="recordType">${recordType}</td>
+          <td class="recordTypeMeaning">${recordTypeMeaning}</td>
+          <td class="data">${data}</td>
+          <td class="checksum">${checksum}</td>
+        </tr>`;
+    });
+
+    return hexView;
+  }
+
+  let memoryKey = null, lastContent = '';
+  document.addEventListener('vv-lang', () => {
+    if (memoryKey) document.getElementById('memoryModel').textContent = t(memoryKey);
+    if (lastContent) document.getElementById('hexBody').innerHTML = generateHexView(lastContent);
+  });
+  function detectMemoryModel(content) {
+    const lines = content.split('\n');
+    let hasSegmentRecord = false;
+    let hasLinearRecord = false;
+
+    lines.forEach(line => {
+      if (line.startsWith(':02000004')) { // Check for Extended Linear Address Record
+        hasLinearRecord = true;
+      } else if (line.startsWith(':02000002')) { // Check for Extended Segment Address Record
+        hasSegmentRecord = true;
+      }
+      else if (line.startsWith(':04000005')) { // Check for Extended Linear Address Record
+        hasLinearRecord = true;
+      }
+      else if (line.startsWith(':04000003')) { // Check for Extended Segment Address Record
+        hasSegmentRecord = true;
+      }
+    });
+
+    const memoryModelElement = document.getElementById('memoryModel');
+    if (hasLinearRecord && !hasSegmentRecord) {
+      memoryKey = "mmLinear"; memoryModelElement.textContent = t(memoryKey);
+    } else if (hasSegmentRecord && !hasLinearRecord) {
+      memoryKey = "mmSegment"; memoryModelElement.textContent = t(memoryKey);
+    } else {
+      memoryKey = "mmUnknown"; memoryModelElement.textContent = t(memoryKey);
+    }
+  }
+
+  function getRecordTypeMeaning(recordType) {
+    // Mapping between record types and their meanings
+    const recordTypeMeanings = {
+      '00': t('r00'), '01': t('r01'), '02': t('r02'),
+      '03': t('r03'), '04': t('r04'), '05': t('r05')
+      // Add more record types and their meanings as needed
+    };
+
+    // Return the meaning of the record type if it exists in the mapping, otherwise return 'Unknown Record Type'
+    return recordTypeMeanings[recordType] || t('rUnknown');
+  }
+</script>
+</body>
+</html>

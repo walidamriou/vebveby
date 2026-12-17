@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password generator · VebVeby</title>
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="../../assets/ds/src/components.css">
+  <link rel="stylesheet" href="../../assets/ds/app.css">
+  <script src="../../assets/ds/theme.js"></script>
+  <script src="../../assets/ds/pin.js"></script>
+</head>
+<body>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="../../index.html" aria-label="VebVeby"><img src="../../assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select>
+      <a class="ds-button ds-button--ghost ds-button--sm vv-allapps" href="../../index.html"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span class="vv-allapps__text" data-i18n="allApps">All apps</span></a></div>
+  </div></header>
+  <main class="vv-main"><div class="ds-container">
+    <div class="vv-narrow vv-compact ds-stack" style="--ds-gap:var(--space-3)">
+      <span class="vv-titlebar"><span class="vv-appicon vv-appicon--purple"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15.5v1"/></svg></span><h1 class="ds-heading-lg vv-title" data-i18n="title">Password generator</h1></span>
+      <p id="password_display" class="vv-output" role="status"><span data-i18n="intro">Set a length, then generate. The result is copied.</span></p>
+      <form class="ds-stack" style="--ds-gap:var(--space-3)" onsubmit="event.preventDefault();document.getElementById('password_generate_button').click()">
+        <div class="ds-grid" style="--ds-min:9rem;--ds-gap:var(--space-3)">
+          <div class="ds-field"><label class="ds-label" for="passl" data-i18n="length">Length</label><input class="ds-input" type="number" id="passl" min="8" data-i18n-ph="lengthPh" placeholder="8 or more"></div>
+          <div class="ds-field"><label class="ds-label" for="input_symbols" data-i18n="custom">Custom symbols</label><input class="ds-input" type="text" id="input_symbols" data-i18n-ph="optional" placeholder="Optional"></div>
+        </div>
+        <fieldset class="vv-choices"><legend class="ds-sr-only" data-i18n="types">Character types</legend>
+          <label class="ds-choice"><input type="checkbox" id="checkbox-1" checked> a-z</label>
+          <label class="ds-choice"><input type="checkbox" id="checkbox-2" checked> A-Z</label>
+          <label class="ds-choice"><input type="checkbox" id="checkbox-3" checked> 0-9</label>
+          <label class="ds-choice"><input type="checkbox" id="checkbox-4" checked> !@#$</label>
+        </fieldset>
+        <button class="ds-button ds-button--block" type="button" id="password_generate_button" data-i18n="generate">Generate password</button>
+      </form>
+      <p class="ds-caption" data-i18n="note">Nothing is stored or sent. Save your password before leaving.</p>
+    </div>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container"><p data-i18n="footer">&copy; 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.</p></div></footer>
+<script>
+    // ---- i18n (en, fr, de, ar) ----
+    const I18N = {
+      en: { language:"Language", allApps:"All apps", title:"Password generator", intro:"Set a length, then generate. The result is copied.", length:"Length", lengthPh:"8 or more", custom:"Custom symbols", optional:"Optional", types:"Character types", generate:"Generate password", note:"Nothing is stored or sent. Save your password before leaving.", footer:"© 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.", errTypes:"Choose at least one type of character.", errLength:"Enter a length.", errMin:"The length must be 8 or more." },
+      fr: { language:"Langue", allApps:"Toutes les apps", title:"Générateur de mots de passe", intro:"Indiquez une longueur, puis générez. Le résultat est copié.", length:"Longueur", lengthPh:"8 ou plus", custom:"Symboles personnalisés", optional:"Facultatif", types:"Types de caractères", generate:"Générer le mot de passe", note:"Rien n'est stocké ni envoyé. Enregistrez votre mot de passe avant de quitter.", footer:"© 2025 Walid Amriou — VebVeby. Un outil personnel, non commercial. Utilisation à vos risques.", errTypes:"Choisissez au moins un type de caractère.", errLength:"Saisissez une longueur.", errMin:"La longueur doit être d'au moins 8." },
+      de: { language:"Sprache", allApps:"Alle Apps", title:"Passwortgenerator", intro:"Länge festlegen und generieren. Das Ergebnis wird kopiert.", length:"Länge", lengthPh:"8 oder mehr", custom:"Eigene Symbole", optional:"Optional", types:"Zeichentypen", generate:"Passwort generieren", note:"Nichts wird gespeichert oder gesendet. Speichern Sie Ihr Passwort, bevor Sie gehen.", footer:"© 2025 Walid Amriou — VebVeby. Ein persönliches, nicht kommerzielles Tool. Nutzung auf eigene Gefahr.", errTypes:"Wählen Sie mindestens einen Zeichentyp.", errLength:"Geben Sie eine Länge ein.", errMin:"Die Länge muss mindestens 8 betragen." },
+      ar: { language:"اللغة", allApps:"كل التطبيقات", title:"مولّد كلمات المرور", intro:"حدّد الطول ثم أنشئ كلمة المرور. يتم نسخ النتيجة.", length:"الطول", lengthPh:"8 أو أكثر", custom:"رموز مخصصة", optional:"اختياري", types:"أنواع الأحرف", generate:"إنشاء كلمة مرور", note:"لا يتم تخزين أو إرسال أي شيء. احفظ كلمة المرور قبل المغادرة.", footer:"© 2025 وليد عمريو — VebVeby. أداة شخصية غير تجارية. استخدمها على مسؤوليتك.", errTypes:"اختر نوعًا واحدًا على الأقل من الأحرف.", errLength:"أدخل الطول.", errMin:"يجب ألا يقل الطول عن 8." }
+    };
+    window.VV_I18N = I18N;
+  </script>
+<script src="../../assets/ds/i18n.js">
+  </script>
+<script>
+    // Function to generate a random number within a specified range
+    function RandomVar_core(min, max) {
+      let range = max - min;
+      if (range <= 0) throw new Error('max must be larger than min');
+      let requestBytes = Math.ceil(Math.log2(range) / 8);
+      if (!requestBytes) return min;
+      let maxNum = Math.pow(256, requestBytes);
+      let ar = new Uint8Array(requestBytes);
+
+      while (true) {
+        window.crypto.getRandomValues(ar);
+        let val = 0;
+        for (let i = 0; i < requestBytes; i++) {
+          val = (val << 8) + ar[i];
+        }
+        if (val < maxNum - maxNum % range) {
+          return min + (val % range);
+        }
+      }
+    }
+
+    // Variables to hold the state of character inclusion
+    let iclude_lower_case = 1;
+    let iclude_Upper_case = 1;
+    let iclude_number = 1;
+    let iclude_symbols = 1;
+    let password_number_session = 0;
+    let password_display_flag = 0;
+
+    // Function to update the include states based on checkbox selections
+    function updateIncludeStates() {
+      iclude_lower_case = document.getElementById("checkbox-1").checked ? 1 : 0;
+      iclude_Upper_case = document.getElementById("checkbox-2").checked ? 1 : 0;
+      iclude_number = document.getElementById("checkbox-3").checked ? 1 : 0;
+      iclude_symbols = document.getElementById("checkbox-4").checked ? 1 : 0;
+    }
+
+
+    ["checkbox-1", "checkbox-2", "checkbox-3", "checkbox-4"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updateIncludeStates);
+    });
+
+    // Function to get a random character based on the selected types
+    function getRandomType() {
+      let type_number_choose = '';
+      if (iclude_lower_case) type_number_choose += '1';
+      if (iclude_Upper_case) type_number_choose += '2';
+      if (iclude_number) type_number_choose += '3';
+      if (iclude_symbols) type_number_choose += '4';
+      let Randomtype = type_number_choose[RandomVar_core(0, type_number_choose.length)];
+      return Randomtype;
+    }
+
+    // Function to get a random variable based on the selected types
+    function getRandomVar() {
+      switch (getRandomType()) {
+        case '1': return String.fromCharCode(RandomVar_core(97, 123));
+        case '2': return String.fromCharCode(RandomVar_core(65, 91));
+        case '3': return String.fromCharCode(RandomVar_core(48, 58));
+        case '4':
+          const symbols = '!@#$%^&*(){}[]=<>/,.';
+          return symbols[RandomVar_core(0, symbols.length)];
+      }
+    }
+
+    // Function to set custom symbols in the password array
+    function setcustom(custom, passwordArray) {
+      if (custom !== '') {
+        for (let index = 0; index < custom.length; index++) {
+          let position = RandomVar_core(0, passwordArray.length);
+          passwordArray[position] = custom[index];
+        }
+      }
+      return passwordArray;
+    }
+
+    // Function to generate a password based on the selected criteria
+    function getpassword() {
+      if (!iclude_lower_case && !iclude_Upper_case && !iclude_number && !iclude_symbols) {
+        return t("errTypes");
+      }
+
+      let password_length = parseInt(document.getElementById("passl").value);
+      if (isNaN(password_length)) return t("errLength");
+      if (password_length < 8) return t("errMin");
+
+      let passwordArray = Array.from({ length: password_length }, () => getRandomVar());
+      passwordArray = setcustom(document.getElementById("input_symbols").value, passwordArray);
+      password_number_session++;
+      password_display_flag = 1;
+
+      return passwordArray.join('');
+    }
+
+    // Function to copy the generated password to the clipboard
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => console.log("Copied to clipboard"));
+    }
+
+    // Event listener for the password generation button
+    document.getElementById("password_generate_button").addEventListener("click", () => {
+      // Reset the password display flag and update the include states
+      updateIncludeStates();
+      // Generate the password
+      let password = getpassword();
+      // Get the display element and header
+      const display = document.getElementById("password_display");
+      
+
+      // Update the header visibility and content based on the generated password
+      if (password_display_flag && password.length >= 8) {
+                
+        display.textContent = password;
+        display.className = "vv-output";
+        copyToClipboard(password);
+      } 
+      else {
+        
+        display.textContent = password;
+        display.className = "ds-alert ds-alert--danger";
+      }
+      // Reset the password display flag
+      password_display_flag = 0;
+    });
+
+    // Function to handle Enter key press for password generation
+    function myFunction(event) {
+      if (event.keyCode === 13) {
+        // Prevent the default action of the Enter key
+        document.getElementById("password_generate_button").click();
+      }
+    }
+  </script>
+</body>
+</html>

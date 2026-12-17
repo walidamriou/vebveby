@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarbCount</title>
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="../../assets/ds/src/components.css">
+  <link rel="stylesheet" href="../../assets/ds/app.css">
+  <script src="../../assets/ds/theme.js"></script>
+  <script src="../../assets/ds/pin.js"></script>
+</head>
+<body>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="../../index.html" aria-label="VebVeby"><img src="../../assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><a class="ds-button ds-button--ghost ds-button--sm vv-allapps" href="../../index.html"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span class="vv-allapps__text" data-i18n="allApps">All apps</span></a></div>
+  </div></header>
+  <main class="vv-main"><div class="ds-container">
+    <article class="ds-card ds-stack vv-compact" style="--ds-gap:var(--space-3)">
+      <div class="ds-row" style="justify-content:space-between">
+        <span class="vv-titlebar"><span class="vv-appicon vv-appicon--orange"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></svg></span><h1 class="ds-heading-lg vv-title" data-i18n="title">CarbCount</h1></span>
+        <p class="ds-caption"><span data-i18n="date">Date</span>: <span id="invoiceDate"></span></p>
+      </div>
+      <div class="vv-compact-table"><table class="ds-table">
+        <thead><tr><th data-i18n="ingredient">Ingredient</th><th data-i18n="weight">Weight (g)</th><th data-i18n="carbs100">Carbs / 100g</th><th data-i18n="totalCarbs">Total carbs</th><th><span class="ds-sr-only" data-i18n="actions">Actions</span></th></tr></thead>
+        <tbody id="ingredients"></tbody>
+      </table></div>
+      <div class="ds-row no-print">
+        <button class="ds-button ds-button--secondary" id="addBtn" data-i18n="add">Add ingredient</button>
+        <button class="ds-button" id="calcBtn" data-i18n="calc">Calculate</button>
+        <button class="ds-button ds-button--ghost" onclick="window.print()" data-i18n="print">Print receipt</button>
+      </div>
+      <p class="ds-heading-md vv-total" id="result" role="status"></p>
+    </article>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container"><p data-i18n="footer">&copy; 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.</p></div></footer>
+<script>
+window.VV_I18N = {
+ "en": {
+  "title": "CarbCount",
+  "date": "Date",
+  "ingredient": "Ingredient",
+  "weight": "Weight (g)",
+  "carbs100": "Carbs / 100g",
+  "totalCarbs": "Total carbs",
+  "actions": "Actions",
+  "add": "Add ingredient",
+  "calc": "Calculate",
+  "print": "Print receipt",
+  "remove": "Remove",
+  "total": "Total carbohydrates"
+ },
+ "fr": {
+  "title": "CarbCount",
+  "date": "Date",
+  "ingredient": "Ingrédient",
+  "weight": "Poids (g)",
+  "carbs100": "Glucides / 100 g",
+  "totalCarbs": "Glucides totaux",
+  "actions": "Actions",
+  "add": "Ajouter un ingrédient",
+  "calc": "Calculer",
+  "print": "Imprimer le reçu",
+  "remove": "Supprimer",
+  "total": "Glucides totaux"
+ },
+ "de": {
+  "title": "CarbCount",
+  "date": "Datum",
+  "ingredient": "Zutat",
+  "weight": "Gewicht (g)",
+  "carbs100": "Kohlenhydrate / 100 g",
+  "totalCarbs": "Kohlenhydrate gesamt",
+  "actions": "Aktionen",
+  "add": "Zutat hinzufügen",
+  "calc": "Berechnen",
+  "print": "Beleg drucken",
+  "remove": "Entfernen",
+  "total": "Kohlenhydrate gesamt"
+ },
+ "ar": {
+  "title": "CarbCount",
+  "date": "التاريخ",
+  "ingredient": "المكوّن",
+  "weight": "الوزن (غ)",
+  "carbs100": "الكربوهيدرات / 100 غ",
+  "totalCarbs": "إجمالي الكربوهيدرات",
+  "actions": "إجراءات",
+  "add": "إضافة مكوّن",
+  "calc": "احسب",
+  "print": "طباعة الإيصال",
+  "remove": "إزالة",
+  "total": "إجمالي الكربوهيدرات"
+ }
+};
+</script>
+<script src="../../assets/ds/i18n.js"></script>
+<script>
+
+document.getElementById("invoiceDate").textContent =
+    new Date().toLocaleDateString(vvLang());
+    
+let foods = [];
+
+function getCarbsPer100g(food){
+
+    if(!food?.foodNutrients) return 0;
+
+    const nutrient = food.foodNutrients.find(n =>
+        n?.nutrient?.name ===
+        "Carbohydrate, by difference"
+    );
+
+    return nutrient
+        ? Number(nutrient.amount)
+        : 0;
+}
+
+async function loadFoods(){
+
+    const response = await fetch(
+        "db/FoodData_Central_foundation_food_json_2026-04-30.json"
+    );
+
+    const data = await response.json();
+
+    foods =
+        (data.FoundationFoods || data)
+        .filter(food =>
+            food &&
+            food.description
+        )
+        .map(food => ({
+            description: food.description,
+            carbs: getCarbsPer100g(food)
+        }))
+        .sort((a,b)=>
+            a.description.localeCompare(
+                b.description
+            )
+        );
+
+    addIngredient();
+}
+
+function addIngredient(){
+
+    const tbody =
+        document.getElementById(
+            "ingredients"
+        );
+
+    const tr =
+        document.createElement("tr");
+
+    const options = foods
+        .map((food,index)=>
+            `<option value="${index}">
+                ${food.description}
+            </option>`
+        )
+        .join("");
+
+    tr.innerHTML = `
+        <td>
+            <select class="ds-select food" data-i18n-label="ingredient" aria-label="${t('ingredient')}">
+                ${options}
+            </select>
+        </td>
+
+        <td>
+            <input
+                class="ds-input weight" data-i18n-label="weight" aria-label="${t('weight')}"
+                type="number"
+                value="100"
+                min="0"
+            >
+        </td>
+
+        <td class="carbs100">
+            0
+        </td>
+
+        <td class="rowTotal">
+            0
+        </td>
+
+        <td>
+            <button
+                class="ds-button ds-button--danger ds-button--sm no-print"
+                onclick="removeRow(this)"
+            >
+                <span data-i18n="remove">${t("remove")}</span>
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(tr);
+
+    updateRow(tr);
+
+    tr.querySelector(".food")
+        .addEventListener(
+            "change",
+            ()=>updateRow(tr)
+        );
+
+    tr.querySelector(".weight")
+        .addEventListener(
+            "input",
+            ()=>updateRow(tr)
+        );
+}
+
+function updateRow(tr){
+
+    const foodIndex =
+        Number(
+            tr.querySelector(".food").value
+        );
+
+    const weight =
+        Number(
+            tr.querySelector(".weight").value
+        );
+
+    const food =
+        foods[foodIndex];
+
+    const carbs100 =
+        food?.carbs || 0;
+
+    const total =
+        (weight / 100) * carbs100;
+
+    tr.querySelector(".carbs100")
+        .textContent =
+        carbs100.toFixed(2);
+
+    tr.querySelector(".rowTotal")
+        .textContent =
+        total.toFixed(2);
+}
+
+function removeRow(button){
+
+    button.closest("tr").remove();
+
+    calculate();
+}
+
+function calculate(){
+
+    let total = 0;
+
+    document
+        .querySelectorAll(".rowTotal")
+        .forEach(cell => {
+
+            total +=
+                Number(cell.textContent);
+        });
+
+    document
+        .getElementById("result")
+        .textContent =
+        t("total") + ": " + total.toFixed(2) + " g";
+    lastTotal = total;
+}
+let lastTotal = 0;
+document.addEventListener("vv-lang", () => {
+    document.getElementById("invoiceDate").textContent =
+        new Date().toLocaleDateString(vvLang());
+    document.getElementById("result").textContent =
+        t("total") + ": " + lastTotal.toFixed(2) + " g";
+    document.querySelectorAll("#ingredients [data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+    document.querySelectorAll("#ingredients [data-i18n-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
+});
+
+document
+    .getElementById("addBtn")
+    .addEventListener(
+        "click",
+        addIngredient
+    );
+
+document
+    .getElementById("calcBtn")
+    .addEventListener(
+        "click",
+        calculate
+    );
+
+loadFoods();
+calculate();
+
+</script>
+</body>
+</html>

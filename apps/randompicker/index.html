@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random picker and dice · VebVeby</title>
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="../../assets/ds/src/components.css">
+  <link rel="stylesheet" href="../../assets/ds/app.css">
+  <script src="../../assets/ds/theme.js"></script>
+  <script src="../../assets/ds/pin.js"></script>
+</head>
+<body>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="../../index.html" aria-label="VebVeby"><img src="../../assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><a class="ds-button ds-button--ghost ds-button--sm vv-allapps" href="../../index.html"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span class="vv-allapps__text" data-i18n="allApps">All apps</span></a></div>
+  </div></header>
+  <main class="vv-main"><div class="ds-container">
+    <div class="vv-narrow vv-compact ds-stack" style="--ds-gap:var(--space-3)">
+      <span class="vv-titlebar"><span class="vv-appicon vv-appicon--pink"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01"/></svg></span><h1 class="ds-heading-lg" data-i18n="title">Random picker and dice</h1></span>
+      <div class="ds-segmented" role="group" aria-label="Mode" id="modes">
+        <button type="button" data-mode="dice" aria-pressed="true" data-i18n="mDice">Dice</button>
+        <button type="button" data-mode="coin" aria-pressed="false" data-i18n="mCoin">Coin</button>
+        <button type="button" data-mode="list" aria-pressed="false" data-i18n="mList">Pick a name</button>
+      </div>
+
+      <section id="p-dice" class="ds-stack" style="--ds-gap:var(--space-3)">
+        <div class="ds-grid" style="--ds-min:8rem;--ds-gap:var(--space-3)">
+          <div class="ds-field"><label class="ds-label" for="diceCount" data-i18n="count">Number of dice</label><input class="ds-input" type="number" id="diceCount" min="1" max="10" value="2" inputmode="numeric"></div>
+          <div class="ds-field"><label class="ds-label" for="diceSides" data-i18n="sides">Sides</label>
+            <select class="ds-select" id="diceSides"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option><option>20</option><option>100</option></select></div>
+        </div>
+        <div class="vv-result" role="status" aria-live="polite"><div class="vv-dice" id="diceOut"></div><p class="ds-heading-md" id="diceTotal"></p></div>
+        <button class="ds-button ds-button--block" type="button" id="rollBtn" data-i18n="roll">Roll</button>
+      </section>
+
+      <section id="p-coin" class="ds-stack" style="--ds-gap:var(--space-3)" hidden>
+        <div class="vv-result" role="status" aria-live="polite"><p class="vv-bigword" id="coinOut">—</p><p class="ds-caption" id="coinStats"></p></div>
+        <button class="ds-button ds-button--block" type="button" id="flipBtn" data-i18n="flip">Flip the coin</button>
+      </section>
+
+      <section id="p-list" class="ds-stack" style="--ds-gap:var(--space-3)" hidden>
+        <div class="ds-field"><label class="ds-label" for="names" data-i18n="names">Names or options, one per line</label><textarea class="ds-textarea" id="names" rows="4"></textarea></div>
+        <label class="ds-choice"><input type="checkbox" id="noRepeat"> <span data-i18n="noRepeat">Remove each pick from the list</span></label>
+        <div class="vv-result" role="status" aria-live="polite"><p class="vv-bigword" id="listOut">—</p></div>
+        <button class="ds-button ds-button--block" type="button" id="pickBtn" data-i18n="pick">Pick one</button>
+      </section>
+    </div>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container"><p data-i18n="footer">&copy; 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.</p></div></footer>
+<script>
+window.VV_I18N = {"en": {"title": "Random picker and dice", "mDice": "Dice", "mCoin": "Coin", "mList": "Pick a name", "count": "Number of dice", "sides": "Sides", "roll": "Roll", "sum": "Total", "flip": "Flip the coin", "heads": "Heads", "tails": "Tails", "names": "Names or options, one per line", "noRepeat": "Remove each pick from the list", "pick": "Pick one", "empty": "Add at least one name first"}, "fr": {"title": "Tirage au sort et dés", "mDice": "Dés", "mCoin": "Pièce", "mList": "Choisir un nom", "count": "Nombre de dés", "sides": "Faces", "roll": "Lancer", "sum": "Total", "flip": "Lancer la pièce", "heads": "Face", "tails": "Pile", "names": "Noms ou options, un par ligne", "noRepeat": "Retirer chaque choix de la liste", "pick": "En choisir un", "empty": "Ajoutez d'abord au moins un nom"}, "de": {"title": "Zufallsauswahl und Würfel", "mDice": "Würfel", "mCoin": "Münze", "mList": "Namen ziehen", "count": "Anzahl Würfel", "sides": "Seiten", "roll": "Würfeln", "sum": "Summe", "flip": "Münze werfen", "heads": "Kopf", "tails": "Zahl", "names": "Namen oder Optionen, einer pro Zeile", "noRepeat": "Jede Auswahl aus der Liste entfernen", "pick": "Einen auswählen", "empty": "Fügen Sie zuerst mindestens einen Namen hinzu"}, "ar": {"title": "الاختيار العشوائي والنرد", "mDice": "نرد", "mCoin": "عملة", "mList": "اختر اسمًا", "count": "عدد النرد", "sides": "الأوجه", "roll": "ارمِ", "sum": "المجموع", "flip": "اقلب العملة", "heads": "صورة", "tails": "كتابة", "names": "أسماء أو خيارات، واحد في كل سطر", "noRepeat": "إزالة كل اختيار من القائمة", "pick": "اختر واحدًا", "empty": "أضف اسمًا واحدًا على الأقل أولًا"}};
+</script>
+<script src="../../assets/ds/i18n.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // unbiased secure random integer in [0, n)
+  function rnd(n) {
+    const a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return a[0] % n;
+  }
+  // brief shuffle animation, then settle on the final value
+  function animate(step, final) {
+    if (reduce) return final();
+    let i = 0; const id = setInterval(() => { step(); if (++i >= 8) { clearInterval(id); final(); } }, 60);
+  }
+  let mode = "dice", heads = 0, tails = 0, last = "";
+
+  // ----- dice
+  function rollOnce() {
+    const n = Math.min(10, Math.max(1, Math.floor(Number($("diceCount").value) || 1)));
+    const sides = Number($("diceSides").value);
+    return Array.from({ length: n }, () => rnd(sides) + 1);
+  }
+  function showDice(vals) {
+    $("diceOut").innerHTML = vals.map(v => '<span class="vv-die">' + v + '</span>').join("");
+    $("diceTotal").textContent = vals.length > 1 ? t("sum") + ": " + vals.reduce((a, b) => a + b, 0) : "";
+  }
+  $("rollBtn").addEventListener("click", () => animate(() => showDice(rollOnce()), () => showDice(rollOnce())));
+
+  // ----- coin
+  function coinStats() { $("coinStats").textContent = (heads + tails) ? t("heads") + ": " + heads + " · " + t("tails") + ": " + tails : ""; }
+  function showCoin() { $("coinOut").textContent = last ? t(last) : "—"; coinStats(); }
+  $("flipBtn").addEventListener("click", () => animate(
+    () => { $("coinOut").textContent = t(rnd(2) ? "heads" : "tails"); },
+    () => { last = rnd(2) ? "heads" : "tails"; last === "heads" ? heads++ : tails++; showCoin(); }));
+
+  // ----- list
+  let lastPick = "";
+  const items = () => $("names").value.split("\n").map(s => s.trim()).filter(Boolean);
+  function showPick() { $("listOut").textContent = lastPick || "—"; }
+  $("pickBtn").addEventListener("click", () => {
+    const list = items();
+    if (!list.length) { $("listOut").textContent = t("empty"); lastPick = ""; return; }
+    animate(() => { $("listOut").textContent = list[rnd(list.length)]; }, () => {
+      const i = rnd(list.length); lastPick = list[i]; showPick();
+      if ($("noRepeat").checked) { list.splice(i, 1); $("names").value = list.join("\n"); }
+    });
+  });
+
+  // ----- modes
+  function setMode(m) {
+    mode = m;
+    ["dice", "coin", "list"].forEach(k => { $("p-" + k).hidden = k !== m; });
+    document.querySelectorAll("#modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+  }
+  document.querySelectorAll("#modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  document.addEventListener("vv-lang", () => { showCoin(); if (!items().length && !lastPick) $("listOut").textContent = "—"; if ($("diceOut").children.length) $("diceTotal").textContent = $("diceTotal").textContent ? t("sum") + ": " + $("diceTotal").textContent.split(": ").pop() : ""; });
+  showDice(rollOnce());
+})();
+</script>
+</body>
+</html>

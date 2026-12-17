@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR code generator · VebVeby</title>
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="../../assets/ds/src/components.css">
+  <link rel="stylesheet" href="../../assets/ds/app.css">
+  <script src="../../assets/ds/theme.js"></script>
+  <script src="../../assets/ds/pin.js"></script>
+  <script src="./assets/js/qrcode/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="../../index.html" aria-label="VebVeby"><img src="../../assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><a class="ds-button ds-button--ghost ds-button--sm vv-allapps" href="../../index.html"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span class="vv-allapps__text" data-i18n="allApps">All apps</span></a></div>
+  </div></header>
+  <main class="vv-main"><div class="ds-container">
+    <div class="vv-narrow vv-compact ds-stack" style="--ds-gap:var(--space-3)">
+      <span class="vv-titlebar"><span class="vv-appicon vv-appicon--green"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01M17 20h.01"/></svg></span><h1 class="ds-heading-lg vv-title" data-i18n="title">QR code generator</h1></span>
+      <form class="ds-stack" style="--ds-gap:var(--space-3)" onsubmit="event.preventDefault();generateQR()">
+        <div class="ds-field"><label class="ds-label" for="input_text" data-i18n="label">Text or link</label>
+        <input class="ds-input" type="text" id="input_text" placeholder="https://example.com"></div>
+        <button class="ds-button" type="submit" data-i18n="generate">Generate QR code</button>
+      </form>
+      <div class="vv-qr"><div id="qr_code"></div><div id="download_container"></div></div>
+      <p class="ds-caption"><span data-i18n="note">Nothing is stored or transmitted. Save your QR code before leaving the page or generating a new one.</span> <span data-i18n="credit">Uses the qrcode.js library by davidshimjs</span> (<a class="ds-link" href="./assets/js/qrcode/LICENSE" target="_blank" rel="noopener" data-i18n="license">license</a>).</p>
+    </div>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container"><p data-i18n="footer">&copy; 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.</p></div></footer>
+<script>
+window.VV_I18N = {
+ "en": {
+  "title": "QR code generator",
+  "label": "Text or link",
+  "generate": "Generate QR code",
+  "note": "Nothing is stored or transmitted. Save your QR code before leaving the page or generating a new one.",
+  "credit": "Uses the qrcode.js library by davidshimjs",
+  "license": "license",
+  "download": "Download QR code"
+ },
+ "fr": {
+  "title": "Générateur de QR codes",
+  "label": "Texte ou lien",
+  "generate": "Générer le QR code",
+  "note": "Rien n'est stocké ni transmis. Enregistrez votre QR code avant de quitter la page ou d'en générer un nouveau.",
+  "credit": "Utilise la bibliothèque qrcode.js de davidshimjs",
+  "license": "licence",
+  "download": "Télécharger le QR code"
+ },
+ "de": {
+  "title": "QR-Code-Generator",
+  "label": "Text oder Link",
+  "generate": "QR-Code generieren",
+  "note": "Nichts wird gespeichert oder übertragen. Speichern Sie Ihren QR-Code, bevor Sie die Seite verlassen oder einen neuen erzeugen.",
+  "credit": "Verwendet die Bibliothek qrcode.js von davidshimjs",
+  "license": "Lizenz",
+  "download": "QR-Code herunterladen"
+ },
+ "ar": {
+  "title": "مولّد رموز QR",
+  "label": "نص أو رابط",
+  "generate": "إنشاء رمز QR",
+  "note": "لا يتم تخزين أو إرسال أي شيء. احفظ رمز QR قبل مغادرة الصفحة أو إنشاء رمز جديد.",
+  "credit": "يستخدم مكتبة qrcode.js من davidshimjs",
+  "license": "الترخيص",
+  "download": "تنزيل رمز QR"
+ }
+};
+</script>
+<script src="../../assets/ds/i18n.js"></script>
+<script>
+    // Function to generate QR code
+    function generateQR() {
+      const qrContainer = document.getElementById("qr_code");
+      const downloadContainer = document.getElementById("download_container");
+      const input = document.getElementById("input_text").value.trim();
+
+      qrContainer.innerHTML = "";
+      downloadContainer.innerHTML = "";
+
+      if (!input) return;
+
+      const qr = new QRCode(qrContainer, {
+        text: input,
+        width: 160,
+        height: 160,
+        colorDark: "#000",
+        colorLight: "#fff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      setTimeout(() => {
+        const img = qrContainer.querySelector("img") || qrContainer.querySelector("canvas");
+        if (!img) return;
+
+        img.style.display = "";
+        img.style.margin = "0 auto";
+        img.style.textAlign = "center";
+        qrContainer.style.textAlign = "center";
+
+        const url = img.src || img.toDataURL();
+        const link = document.createElement("a");
+        link.href = url;
+        // link.download = "qrcode.png";
+        const now = new Date();
+        const date = now.toISOString().slice(0, 10).replace(/-/g, ''); 
+        const time = now.toTimeString().split(' ')[0].replace(/:/g, ''); 
+
+        const words = input
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .join('_')
+          .replace(/[^\w\-]/g, '') || "qr";
+
+        link.download = `${words}_${date}_${time}.png`;
+
+        link.textContent = t("download");
+        link.className = "ds-button";
+
+
+
+        downloadContainer.appendChild(link);
+      }, 500);
+    }
+  </script>
+<script>
+document.addEventListener("vv-lang", () => {
+  const a = document.querySelector("#download_container a");
+  if (a) a.textContent = t("download");
+});
+</script>
+</body>
+</html>

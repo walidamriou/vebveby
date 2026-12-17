@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number converter · VebVeby</title>
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="../../assets/ds/src/components.css">
+  <link rel="stylesheet" href="../../assets/ds/app.css">
+  <script src="../../assets/ds/theme.js"></script>
+  <script src="../../assets/ds/pin.js"></script>
+</head>
+<body>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="../../index.html" aria-label="VebVeby"><img src="../../assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><a class="ds-button ds-button--ghost ds-button--sm vv-allapps" href="../../index.html"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span class="vv-allapps__text" data-i18n="allApps">All apps</span></a></div>
+  </div></header>
+  <main class="vv-main"><div class="ds-container">
+    <div class="vv-narrow vv-compact ds-stack" style="--ds-gap:var(--space-3)">
+      <div><span class="vv-titlebar"><span class="vv-appicon vv-appicon--yellow"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></span><h1 class="ds-heading-lg vv-title" data-i18n="title">Number converter</h1></span><p class="ds-body vv-intro" data-i18n="intro">Convert between binary, decimal, octal, hexadecimal and text.</p></div>
+      <form class="ds-stack" style="--ds-gap:var(--space-3)" onsubmit="event.preventDefault();convert()">
+        <div class="ds-grid" style="--ds-min:9rem;--ds-gap:var(--space-3)">
+          <div class="ds-field"><label class="ds-label" for="from" data-i18n="from">From</label><select class="ds-select" id="from"><option value="binary" data-i18n="o_binary">Binary</option><option value="decimal" data-i18n="o_decimal">Decimal</option><option value="octal" data-i18n="o_octal">Octal</option><option value="hexadecimal" data-i18n="o_hexadecimal">Hexadecimal</option><option value="text" data-i18n="o_text">Text</option></select></div>
+          <div class="ds-field"><label class="ds-label" for="to" data-i18n="to">To</label><select class="ds-select" id="to"><option value="binary" data-i18n="o_binary">Binary</option><option value="decimal" data-i18n="o_decimal">Decimal</option><option value="octal" data-i18n="o_octal">Octal</option><option value="hexadecimal" data-i18n="o_hexadecimal">Hexadecimal</option><option value="text" data-i18n="o_text">Text</option></select></div>
+        </div>
+        <div class="ds-field"><label class="ds-label" for="inputValue" data-i18n="value">Value</label><input class="ds-input" type="text" id="inputValue" data-i18n-ph="ph" placeholder="Enter value"></div>
+        <button class="ds-button" type="submit" data-i18n="convert">Convert</button>
+      </form>
+      <div class="ds-stack" style="--ds-gap:var(--space-1)"><span class="ds-overline" data-i18n="output">Output</span><p class="vv-output" id="output" role="status"></p></div>
+    </div>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container"><p data-i18n="footer">&copy; 2025 Walid Amriou — VebVeby. A personal tool, not a commercial product. Use at your own risk.</p></div></footer>
+<script>
+window.VV_I18N = {
+ "en": {
+  "title": "Number converter",
+  "intro": "Convert between binary, decimal, octal, hexadecimal and text.",
+  "from": "From",
+  "to": "To",
+  "value": "Value",
+  "ph": "Enter value",
+  "convert": "Convert",
+  "output": "Output",
+  "o_binary": "Binary",
+  "o_decimal": "Decimal",
+  "o_octal": "Octal",
+  "o_hexadecimal": "Hexadecimal",
+  "o_text": "Text"
+ },
+ "fr": {
+  "title": "Convertisseur de nombres",
+  "intro": "Convertissez entre binaire, décimal, octal, hexadécimal et texte.",
+  "from": "De",
+  "to": "Vers",
+  "value": "Valeur",
+  "ph": "Saisissez une valeur",
+  "convert": "Convertir",
+  "output": "Résultat",
+  "o_binary": "Binaire",
+  "o_decimal": "Décimal",
+  "o_octal": "Octal",
+  "o_hexadecimal": "Hexadécimal",
+  "o_text": "Texte"
+ },
+ "de": {
+  "title": "Zahlenumrechner",
+  "intro": "Umrechnung zwischen binär, dezimal, oktal, hexadezimal und Text.",
+  "from": "Von",
+  "to": "Nach",
+  "value": "Wert",
+  "ph": "Wert eingeben",
+  "convert": "Umrechnen",
+  "output": "Ergebnis",
+  "o_binary": "Binär",
+  "o_decimal": "Dezimal",
+  "o_octal": "Oktal",
+  "o_hexadecimal": "Hexadezimal",
+  "o_text": "Text"
+ },
+ "ar": {
+  "title": "محوّل الأعداد",
+  "intro": "حوّل بين الثنائي والعشري والثماني والسداسي عشري والنص.",
+  "from": "من",
+  "to": "إلى",
+  "value": "القيمة",
+  "ph": "أدخل قيمة",
+  "convert": "تحويل",
+  "output": "النتيجة",
+  "o_binary": "ثنائي",
+  "o_decimal": "عشري",
+  "o_octal": "ثماني",
+  "o_hexadecimal": "سداسي عشري",
+  "o_text": "نص"
+ }
+};
+</script>
+<script src="../../assets/ds/i18n.js"></script>
+<script>
+    function convert() {
+      var from = document.getElementById("from").value;
+      var to = document.getElementById("to").value;
+      var inputValue = document.getElementById("inputValue").value;
+      var outputValue = "";
+
+      if (from === "binary") {
+        if (to === "binary") {
+          outputValue = inputValue;
+        } else if (to === "decimal") {
+          outputValue = parseInt(inputValue, 2).toString(10);
+        } else if (to === "octal") {
+          outputValue = parseInt(inputValue, 2).toString(8);
+        } else if (to === "hexadecimal") {
+          outputValue = parseInt(inputValue, 2).toString(16);
+        } else if (to === "text") {
+          outputValue = binaryToText(inputValue);
+        }
+      } else if (from === "decimal") {
+        if (to === "binary") {
+          outputValue = parseInt(inputValue, 10).toString(2);
+        } else if (to === "decimal") {
+          outputValue = inputValue;
+        } else if (to === "octal") {
+          outputValue = parseInt(inputValue, 10).toString(8);
+        } else if (to === "hexadecimal") {
+          outputValue = parseInt(inputValue, 10).toString(16);
+        } else if (to === "text") {
+          outputValue = String.fromCharCode(inputValue);
+        }
+      } else if (from === "octal") {
+        if (to === "binary") {
+          outputValue = parseInt(inputValue, 8).toString(2);
+        } else if (to === "decimal") {
+          outputValue = parseInt(inputValue, 8).toString(10);
+        } else if (to === "octal") {
+          outputValue = inputValue;
+        } else if (to === "hexadecimal") {
+          outputValue = parseInt(inputValue, 8).toString(16);
+        } else if (to === "text") {
+          outputValue = octalToText(inputValue);
+        }
+      } else if (from === "hexadecimal") {
+        if (to === "binary") {
+          outputValue = parseInt(inputValue, 16).toString(2);
+        } else if (to === "decimal") {
+          outputValue = parseInt(inputValue, 16).toString(10);
+        } else if (to === "octal") {
+          outputValue = parseInt(inputValue, 16).toString(8);
+        } else if (to === "hexadecimal") {
+          outputValue = inputValue;
+        } else if (to === "text") {
+          outputValue = hexadecimalToText(inputValue);
+        }
+      } else if (from === "text") {
+        if (to === "binary") {
+          outputValue = textToBinary(inputValue);
+        } else if (to === "decimal") {
+          outputValue = inputValue.charCodeAt(0);
+        } else if (to === "octal") {
+          outputValue = textToOctal(inputValue);
+        } else if (to === "hexadecimal") {
+          outputValue = textToHexadecimal(inputValue);
+        } else if (to === "text") {
+          outputValue = inputValue;
+        }
+      }
+
+      document.getElementById("output").textContent = outputValue;
+    }
+
+    function binaryToText(binary) {
+      var text = "";
+      for (var i = 0; i < binary.length; i += 8) {
+        text += String.fromCharCode(parseInt(binary.substr(i, 8), 2));
+      }
+      return text;
+    }
+
+    function octalToText(octal) {
+      var text = "";
+      octal.split(" ").forEach(function (oct) {
+        text += String.fromCharCode(parseInt(oct, 8));
+      });
+      return text;
+    }
+
+    function hexadecimalToText(hexadecimal) {
+      var text = "";
+      hexadecimal.split(" ").forEach(function (hex) {
+        text += String.fromCharCode(parseInt(hex, 16));
+      });
+      return text;
+    }
+
+    function textToBinary(text) {
+      var binary = "";
+      for (var i = 0; i < text.length; i++) {
+        binary += text[i].charCodeAt(0).toString(2).padStart(8, '0') + " ";
+      }
+      return binary.trim();
+    }
+
+    function textToOctal(text) {
+      var octal = "";
+      for (var i = 0; i < text.length; i++) {
+        octal += text[i].charCodeAt(0).toString(8) + " ";
+      }
+      return octal.trim();
+    }
+
+    function textToHexadecimal(text) {
+      var hexadecimal = "";
+      for (var i = 0; i < text.length; i++) {
+        hexadecimal += text[i].charCodeAt(0).toString(16).toUpperCase() + " ";
+      }
+      return hexadecimal.trim();
+    }
+  </script>
+</body>
+</html>
