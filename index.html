@@ -1,156 +1,50 @@
-<!--
-  @File index.html
-  @Author Walid Amriou
-  @Date 02/08/2025
-  @Description This file contains the main landing page of the VebVeby platform
--->
-
 <!doctype html>
 <html lang="en">
-
 <head>
-  <!-- Prevent search engines from indexing and following links on this page -->
   <meta name="robots" content="noindex, nofollow">
-  <!-- Set the character encoding to UTF-8 -->
   <meta charset="utf-8">
-  <!-- Configure the viewport for responsive design by sets the width of the viewport to be equal to the device 
-         width and  the initial zoom level when the page is first loaded to 1.0-->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--  Description of the web page that used by search engines to display a summary or snippet of information 
-        about the webpage in search results. -->
   <title>VebVeby</title>
-  <!-- icon -->
-  <link rel="icon" href="./assets/img/logo.png" type="image/png" />
-
-  <!-- CSS -->
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      font-family: monospace;
-      background: #FAFAFA;
-      color: #212121;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    header {
-      background: #1F1F1F;
-      color: #fff;
-      padding: 1rem 2rem;
-    }
-
-    footer {
-      background-color: #212121;
-      color: white;
-      padding: 2rem;
-      font-size: 0.875rem;
-      margin-top: auto;
-
-    }
-
-
-    .container {
-      flex: 1;
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 1rem;
-      text-align: center;
-    }
-
-
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-
-    .button {
-      background: #fff;
-      color: #1F1F1F;
-      padding: 0.5rem 1rem;
-      border-radius: 5px;
-    }
-
-
-    .app-list h2 {
-      color: #FC5951;
-      margin-bottom: 1rem;
-    }
-
-    #appList {
-      list-style: none;
-      padding: 0;
-    }
-
-    #appList li {
-      margin: 0.5rem 0;
-    }
-
-    #appList a {
-      background: #FFDDDB;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      display: inline-block;
-      font-family: monospace;
-      font-size: 18px;
-      margin: 2px;
-    }
-
-    #appList a:hover {
-      background: #fbb;
-    }
-  </style>
+  <link rel="icon" href="./assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./assets/ds/dist/tokens.css">
+  <link rel="stylesheet" href="./assets/ds/src/components.css">
+  <link rel="stylesheet" href="./assets/ds/app.css">
+  <script src="./assets/ds/theme.js"></script>
+  <script src="./assets/ds/pin.js"></script>
 </head>
-<!-- BODY -->
-
 <body>
-  <!-- START OF THE PAGE -->
-
-  <header>
-    <div class="container">
-      <div class="logo"><a href="/">VebVeby - Web Apps Platform</a></div>
-      <!-- <a href="/" class="button">Contact</a> -->
-    </div>
-  </header>
-
-  <main>
-
-    <section class="app-list container">
-      <h2>Available Apps</h2>
-      <ul id="appList">
-        <li><a href="apps/drecipe/index.html">D Recipe</a></li>
-        <li><a href="apps/passwordgenerator/index.html">Password Generator</a></li>
-        <li><a href="apps/qrcodegenerator/index.html">QR Codes Generator</a></li>
-        <li><a href="apps/speetcho/index.html">Speetcho</a></li>
-      </ul>
+  <header class="vv-header"><div class="ds-container">
+    <a class="vv-brand" href="./index.html" aria-label="VebVeby"><img src="./assets/img/logo.png" alt="VebVeby" width="120" height="40"></a>
+    <nav class="vv-nav" aria-label="Main">
+            <a class="vv-navlink" href="https://github.com/walidamriou/vebveby" target="_blank" rel="noopener">GitHub</a>
+      <div class="ds-row" style="--ds-gap:var(--space-2)"><label class="ds-sr-only" for="lang" data-i18n="language">Language</label><select class="ds-select vv-lang" id="lang"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ar">العربية</option></select></div>
+    </nav>
+  </div></header>
+  <main class="vv-main" id="top"><div class="ds-container">
+    <section class="vv-hero vv-hero--compact">
+      <h1 class="ds-display-lg" data-i18n="h1"></h1>
+      <p class="ds-body" data-i18n="lead2"></p>
     </section>
-  </main>
-
-  <div class="container">
-    <p>This platform is not a commercial product, but a personal tools collection I have created for my own use.
-      No guarantees are made regarding security, reliability, or fitness for any purpose.</p>
-    <br>
-  </div>
-
-  <footer>
-    <p>&copy; 2025 Walid Amriou — VebVeby</p>
-  </footer>
-  <!-- END OF THE PAGE -->
-
+    <section id="apps"><ul class="vv-applist">
+        <li><a class="vv-appitem" href="docs/apps/carbcount/index.html"><span class="vv-appicon vv-appicon--orange"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_carbcount"></span><span class="vv-appitem__desc" data-i18n="d_carbcount"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/passwordgenerator/index.html"><span class="vv-appicon vv-appicon--purple"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15.5v1"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_passwordgenerator"></span><span class="vv-appitem__desc" data-i18n="d_passwordgenerator"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/qrcodegenerator/index.html"><span class="vv-appicon vv-appicon--green"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01M17 20h.01"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_qrcodegenerator"></span><span class="vv-appitem__desc" data-i18n="d_qrcodegenerator"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/speetcho/index.html"><span class="vv-appicon vv-appicon--pink"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_speetcho"></span><span class="vv-appitem__desc" data-i18n="d_speetcho"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/hexfileviewer/index.html"><span class="vv-appicon vv-appicon--blue"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 12l5 8M16 4l5 8-5 8M13.5 6l-3 12"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_hexfileviewer"></span><span class="vv-appitem__desc" data-i18n="d_hexfileviewer"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/numberconverter/index.html"><span class="vv-appicon vv-appicon--yellow"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_numberconverter"></span><span class="vv-appitem__desc" data-i18n="d_numberconverter"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/timer/index.html"><span class="vv-appicon vv-appicon--orange"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_timer"></span><span class="vv-appitem__desc" data-i18n="d_timer"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/tipsplitter/index.html"><span class="vv-appicon vv-appicon--green"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_tipsplitter"></span><span class="vv-appitem__desc" data-i18n="d_tipsplitter"></span></span></a></li>
+        <li><a class="vv-appitem" href="docs/apps/randompicker/index.html"><span class="vv-appicon vv-appicon--pink"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01"/></svg></span><span class="vv-appitem__text"><span class="vv-appitem__name" data-i18n="n_randompicker"></span><span class="vv-appitem__desc" data-i18n="d_randompicker"></span></span></a></li>
+      </ul></section>
+    <p class="ds-caption" style="margin-top:var(--space-4);text-align:center" data-i18n="disclaimer"></p>
+  </div></main>
+  <footer class="vv-footer"><div class="ds-container">
+    <p data-i18n="footer"></p>
+    <nav aria-label="Footer"><a class="ds-link" href="https://github.com/walidamriou/vebveby" target="_blank" rel="noopener">GitHub</a></nav>
+  </div></footer>
+<script>
+window.VV_I18N = {"en": {"title": "VebVeby", "navHome": "Home", "navApps": "Apps", "navPrivacy": "Privacy", "navFaq": "FAQ", "h1": "Small web apps", "lead": "Six simple tools that run in your browser: a recipe carb counter, password and QR generators, a text-to-speech reader, a HEX file viewer and a number converter.", "ctaApps": "Browse the apps", "ctaPrivacy": "Read the privacy notes", "platform": "Free · No account · Works on desktop and phone · English, French, German, Arabic", "appsH": "Jump to an app", "whyH": "Why VebVeby", "f1t": "No account", "f1d": "Open an app and use it. Nothing to sign up for.", "f2t": "Stays in your browser", "f2d": "Nothing you type is stored or sent to a server.", "f3t": "Fast and light", "f3d": "Plain pages with no heavy frameworks.", "f4t": "Made for phones", "f4d": "Every app fits one screen and adapts to small devices.", "f5t": "Light and dark", "f5d": "Follows your system, or switch with one button.", "f6t": "Four languages", "f6d": "English, French, German and Arabic, with right-to-left support.", "open": "Open app", "n_carbcount": "CarbCount", "n_passwordgenerator": "Password generator", "n_qrcodegenerator": "QR code generator", "n_speetcho": "Speetcho", "n_hexfileviewer": "HEX file viewer", "n_numberconverter": "Number converter", "d_carbcount": "Count carbohydrates for a recipe", "d_passwordgenerator": "Create strong random passwords", "d_qrcodegenerator": "Turn text or links into a QR code", "d_speetcho": "Read text aloud and record it", "d_hexfileviewer": "Inspect Intel HEX records", "d_numberconverter": "Binary, decimal, octal, hex and text", "carbcount1": "Pick ingredients from the USDA food database", "carbcount2": "Enter weights and get carbs per row and in total", "carbcount3": "Print the result as a receipt", "passwordgenerator1": "Choose length and character types", "passwordgenerator2": "Add your own symbols", "passwordgenerator3": "Uses your browser's secure random generator and copies the result", "qrcodegenerator1": "Works with any text or link", "qrcodegenerator2": "Download the code as a PNG", "qrcodegenerator3": "Generated locally, nothing uploaded", "speetcho1": "Natural voices from your browser, in six languages", "speetcho2": "Adjust speed, pitch and volume; follow along word by word", "speetcho3": "Record the speech and play it back", "hexfileviewer1": "Parses every record: address, type, data, checksum", "hexfileviewer2": "Explains each record type", "hexfileviewer3": "Detects linear or segmented memory model", "numberconverter1": "Binary, decimal, octal, hexadecimal and text", "numberconverter2": "Convert in any direction", "numberconverter3": "Instant results", "privH": "Privacy", "p1": "No accounts, no tracking, no cookies from us.", "p2": "Everything you enter is processed in your browser and never sent to a server.", "p3": "Save your results before leaving a page; nothing is stored for you.", "faqH": "FAQ", "q1": "Is it free?", "a1": "Yes. This is a personal collection of tools, not a commercial product.", "q2": "Do I need an account?", "a2": "No.", "q3": "Is my data uploaded?", "a3": "No. Passwords, QR codes, recipes and recordings stay in your browser.", "q4": "Can I rely on it?", "a4": "Use it at your own risk. No guarantees are made regarding security, reliability, or fitness for any purpose.", "q5": "Does it work on my phone?", "a5": "Yes. Every app is built to fit a phone screen.", "closeH": "Try an app today", "lead2": "Simple tools that run in your browser. Nothing is stored or sent anywhere.", "disclaimer": "This platform is not a commercial product. No guarantees are made regarding security, reliability, or fitness for any purpose.", "n_timer": "Timer", "d_timer": "Pomodoro, timer and stopwatch", "n_tipsplitter": "Tip and bill splitter", "d_tipsplitter": "Add a tip and split the bill", "n_randompicker": "Random picker and dice", "d_randompicker": "Roll dice, flip a coin, pick a name"}, "fr": {"navHome": "Accueil", "navApps": "Apps", "navPrivacy": "Confidentialité", "navFaq": "FAQ", "h1": "Petites apps web", "lead": "Six outils simples qui fonctionnent dans votre navigateur : calcul des glucides d'une recette, générateurs de mots de passe et de QR codes, lecteur de texte, visionneuse HEX et convertisseur de nombres.", "ctaApps": "Parcourir les apps", "ctaPrivacy": "Lire les notes de confidentialité", "platform": "Gratuit · Sans compte · Ordinateur et mobile · Anglais, français, allemand, arabe", "appsH": "Accéder à une app", "whyH": "Pourquoi VebVeby", "f1t": "Sans compte", "f1d": "Ouvrez une app et utilisez-la. Aucune inscription.", "f2t": "Reste dans votre navigateur", "f2d": "Rien de ce que vous saisissez n'est stocké ni envoyé à un serveur.", "f3t": "Rapide et léger", "f3d": "Des pages simples, sans framework lourd.", "f4t": "Pensé pour le mobile", "f4d": "Chaque app tient sur un écran et s'adapte aux petits appareils.", "f5t": "Clair et sombre", "f5d": "Suit votre système, ou changez d'un bouton.", "f6t": "Quatre langues", "f6d": "Anglais, français, allemand et arabe, avec prise en charge de l'écriture de droite à gauche.", "open": "Ouvrir l'app", "n_carbcount": "CarbCount", "n_passwordgenerator": "Générateur de mots de passe", "n_qrcodegenerator": "Générateur de QR codes", "n_speetcho": "Speetcho", "n_hexfileviewer": "Visionneuse de fichiers HEX", "n_numberconverter": "Convertisseur de nombres", "d_carbcount": "Calculez les glucides d'une recette.", "d_passwordgenerator": "Créez des mots de passe aléatoires solides.", "d_qrcodegenerator": "Transformez un texte ou un lien en QR code.", "d_speetcho": "Lisez un texte à voix haute et enregistrez-le.", "d_hexfileviewer": "Inspectez les enregistrements Intel HEX.", "d_numberconverter": "Convertissez binaire, décimal, octal, hexa et texte.", "carbcount1": "Choisissez les ingrédients dans la base alimentaire USDA", "carbcount2": "Saisissez les poids et obtenez les glucides par ligne et au total", "carbcount3": "Imprimez le résultat sous forme de reçu", "passwordgenerator1": "Choisissez la longueur et les types de caractères", "passwordgenerator2": "Ajoutez vos propres symboles", "passwordgenerator3": "Utilise le générateur aléatoire sécurisé du navigateur et copie le résultat", "qrcodegenerator1": "Fonctionne avec tout texte ou lien", "qrcodegenerator2": "Téléchargez le code en PNG", "qrcodegenerator3": "Généré localement, rien n'est envoyé", "speetcho1": "Voix naturelles de votre navigateur, en six langues", "speetcho2": "Réglez vitesse, hauteur et volume ; suivez mot à mot", "speetcho3": "Enregistrez la lecture et réécoutez-la", "hexfileviewer1": "Analyse chaque enregistrement : adresse, type, données, somme de contrôle", "hexfileviewer2": "Explique chaque type d'enregistrement", "hexfileviewer3": "Détecte le modèle mémoire linéaire ou segmenté", "numberconverter1": "Binaire, décimal, octal, hexadécimal et texte", "numberconverter2": "Conversion dans tous les sens", "numberconverter3": "Résultats instantanés", "privH": "Confidentialité", "p1": "Pas de compte, pas de suivi, pas de cookies de notre part.", "p2": "Tout ce que vous saisissez est traité dans votre navigateur et jamais envoyé à un serveur.", "p3": "Enregistrez vos résultats avant de quitter une page ; rien n'est conservé pour vous.", "faqH": "FAQ", "q1": "Est-ce gratuit ?", "a1": "Oui. C'est une collection personnelle d'outils, pas un produit commercial.", "q2": "Faut-il un compte ?", "a2": "Non.", "q3": "Mes données sont-elles envoyées ?", "a3": "Non. Mots de passe, QR codes, recettes et enregistrements restent dans votre navigateur.", "q4": "Puis-je m'y fier ?", "a4": "Utilisation à vos risques. Aucune garantie de sécurité, de fiabilité ou d'adéquation à un usage particulier.", "q5": "Cela fonctionne-t-il sur mon téléphone ?", "a5": "Oui. Chaque app est conçue pour tenir sur un écran de téléphone.", "closeH": "Essayez une app aujourd'hui", "lead2": "Des outils simples dans votre navigateur. Rien n'est stocké ni envoyé.", "disclaimer": "Cette plateforme n'est pas un produit commercial. Aucune garantie de sécurité, de fiabilité ou d'adéquation à un usage particulier.", "n_timer": "Minuteur", "d_timer": "Pomodoro, minuteur et chronomètre", "n_tipsplitter": "Pourboire et addition", "d_tipsplitter": "Ajoutez un pourboire et partagez l'addition", "n_randompicker": "Tirage au sort et dés", "d_randompicker": "Lancez des dés, une pièce, tirez un nom"}, "de": {"navHome": "Start", "navApps": "Apps", "navPrivacy": "Datenschutz", "navFaq": "FAQ", "h1": "Kleine Web-Apps", "lead": "Sechs einfache Tools im Browser: Kohlenhydratrechner für Rezepte, Passwort- und QR-Code-Generator, Vorlese-Tool, HEX-Datei-Viewer und Zahlenumrechner.", "ctaApps": "Apps ansehen", "ctaPrivacy": "Datenschutzhinweise lesen", "platform": "Kostenlos · Ohne Konto · Für Desktop und Smartphone · Englisch, Französisch, Deutsch, Arabisch", "appsH": "Zu einer App springen", "whyH": "Warum VebVeby", "f1t": "Ohne Konto", "f1d": "App öffnen und loslegen. Keine Anmeldung nötig.", "f2t": "Bleibt im Browser", "f2d": "Nichts, was Sie eingeben, wird gespeichert oder an einen Server gesendet.", "f3t": "Schnell und leicht", "f3d": "Schlichte Seiten ohne schwere Frameworks.", "f4t": "Für Smartphones gemacht", "f4d": "Jede App passt auf einen Bildschirm und passt sich kleinen Geräten an.", "f5t": "Hell und dunkel", "f5d": "Folgt Ihrem System oder wechselt per Knopfdruck.", "f6t": "Vier Sprachen", "f6d": "Englisch, Französisch, Deutsch und Arabisch, mit Unterstützung für Rechts-nach-links.", "open": "App öffnen", "n_carbcount": "CarbCount", "n_passwordgenerator": "Passwortgenerator", "n_qrcodegenerator": "QR-Code-Generator", "n_speetcho": "Speetcho", "n_hexfileviewer": "HEX-Datei-Viewer", "n_numberconverter": "Zahlenumrechner", "d_carbcount": "Kohlenhydrate eines Rezepts berechnen.", "d_passwordgenerator": "Starke Zufallspasswörter erstellen.", "d_qrcodegenerator": "Text oder Links in einen QR-Code umwandeln.", "d_speetcho": "Text vorlesen lassen und aufnehmen.", "d_hexfileviewer": "Intel-HEX-Datensätze untersuchen.", "d_numberconverter": "Binär, dezimal, oktal, hex und Text umrechnen.", "carbcount1": "Zutaten aus der USDA-Lebensmitteldatenbank wählen", "carbcount2": "Gewichte eingeben und Kohlenhydrate pro Zeile und gesamt sehen", "carbcount3": "Ergebnis als Beleg drucken", "passwordgenerator1": "Länge und Zeichentypen wählen", "passwordgenerator2": "Eigene Symbole hinzufügen", "passwordgenerator3": "Nutzt den sicheren Zufallsgenerator des Browsers und kopiert das Ergebnis", "qrcodegenerator1": "Funktioniert mit jedem Text oder Link", "qrcodegenerator2": "Code als PNG herunterladen", "qrcodegenerator3": "Lokal erzeugt, nichts wird hochgeladen", "speetcho1": "Natürliche Browserstimmen in sechs Sprachen", "speetcho2": "Tempo, Tonhöhe und Lautstärke einstellen; Wort für Wort mitlesen", "speetcho3": "Sprache aufnehmen und abspielen", "hexfileviewer1": "Zerlegt jeden Datensatz: Adresse, Typ, Daten, Prüfsumme", "hexfileviewer2": "Erklärt jeden Satztyp", "hexfileviewer3": "Erkennt lineares oder segmentiertes Speichermodell", "numberconverter1": "Binär, dezimal, oktal, hexadezimal und Text", "numberconverter2": "Umrechnung in jede Richtung", "numberconverter3": "Sofortige Ergebnisse", "privH": "Datenschutz", "p1": "Keine Konten, kein Tracking, keine Cookies von uns.", "p2": "Alles, was Sie eingeben, wird im Browser verarbeitet und nie an einen Server gesendet.", "p3": "Speichern Sie Ergebnisse, bevor Sie eine Seite verlassen; nichts wird für Sie aufbewahrt.", "faqH": "FAQ", "q1": "Ist es kostenlos?", "a1": "Ja. Es ist eine persönliche Tool-Sammlung, kein kommerzielles Produkt.", "q2": "Brauche ich ein Konto?", "a2": "Nein.", "q3": "Werden meine Daten hochgeladen?", "a3": "Nein. Passwörter, QR-Codes, Rezepte und Aufnahmen bleiben in Ihrem Browser.", "q4": "Kann ich mich darauf verlassen?", "a4": "Nutzung auf eigene Gefahr. Es wird keine Garantie für Sicherheit, Zuverlässigkeit oder Eignung für einen bestimmten Zweck übernommen.", "q5": "Funktioniert es auf dem Smartphone?", "a5": "Ja. Jede App passt auf einen Smartphone-Bildschirm.", "closeH": "Probieren Sie heute eine App aus", "lead2": "Einfache Tools im Browser. Nichts wird gespeichert oder gesendet.", "disclaimer": "Diese Plattform ist kein kommerzielles Produkt. Es wird keine Garantie für Sicherheit, Zuverlässigkeit oder Eignung für einen bestimmten Zweck übernommen.", "n_timer": "Timer", "d_timer": "Pomodoro, Timer und Stoppuhr", "n_tipsplitter": "Trinkgeld und Rechnung", "d_tipsplitter": "Trinkgeld hinzufügen und Rechnung teilen", "n_randompicker": "Zufall und Würfel", "d_randompicker": "Würfeln, Münze werfen, Namen ziehen"}, "ar": {"navHome": "الرئيسية", "navApps": "التطبيقات", "navPrivacy": "الخصوصية", "navFaq": "الأسئلة الشائعة", "h1": "تطبيقات ويب صغيرة", "lead": "ست أدوات بسيطة تعمل في متصفحك: حاسبة كربوهيدرات الوصفات، مولّدا كلمات المرور ورموز QR، قارئ نصوص، عارض ملفات HEX ومحوّل أعداد.", "ctaApps": "تصفّح التطبيقات", "ctaPrivacy": "اقرأ ملاحظات الخصوصية", "platform": "مجاني · بدون حساب · يعمل على الحاسوب والهاتف · الإنجليزية والفرنسية والألمانية والعربية", "appsH": "انتقل إلى تطبيق", "whyH": "لماذا VebVeby", "f1t": "بدون حساب", "f1d": "افتح التطبيق واستخدمه. لا حاجة للتسجيل.", "f2t": "يبقى في متصفحك", "f2d": "لا يتم تخزين ما تكتبه ولا إرساله إلى خادم.", "f3t": "سريع وخفيف", "f3d": "صفحات بسيطة دون أطر عمل ثقيلة.", "f4t": "مصمم للهواتف", "f4d": "كل تطبيق يناسب شاشة واحدة ويتكيّف مع الأجهزة الصغيرة.", "f5t": "فاتح وداكن", "f5d": "يتبع نظامك أو بدّل بزر واحد.", "f6t": "أربع لغات", "f6d": "الإنجليزية والفرنسية والألمانية والعربية مع دعم الكتابة من اليمين إلى اليسار.", "open": "فتح التطبيق", "n_carbcount": "CarbCount", "n_passwordgenerator": "مولّد كلمات المرور", "n_qrcodegenerator": "مولّد رموز QR", "n_speetcho": "Speetcho", "n_hexfileviewer": "عارض ملفات HEX", "n_numberconverter": "محوّل الأعداد", "d_carbcount": "احسب الكربوهيدرات في الوصفة.", "d_passwordgenerator": "أنشئ كلمات مرور عشوائية قوية.", "d_qrcodegenerator": "حوّل نصًا أو رابطًا إلى رمز QR.", "d_speetcho": "اقرأ النص بصوت عالٍ وسجّله.", "d_hexfileviewer": "افحص سجلات Intel HEX.", "d_numberconverter": "حوّل بين الثنائي والعشري والثماني والسداسي عشري والنص.", "carbcount1": "اختر المكوّنات من قاعدة بيانات الأغذية USDA", "carbcount2": "أدخل الأوزان واحصل على الكربوهيدرات لكل سطر وللمجموع", "carbcount3": "اطبع النتيجة كإيصال", "passwordgenerator1": "اختر الطول وأنواع الأحرف", "passwordgenerator2": "أضف رموزك الخاصة", "passwordgenerator3": "يستخدم مولّد الأرقام العشوائية الآمن في المتصفح وينسخ النتيجة", "qrcodegenerator1": "يعمل مع أي نص أو رابط", "qrcodegenerator2": "نزّل الرمز بصيغة PNG", "qrcodegenerator3": "يُنشأ محليًا ولا يُرفع شيء", "speetcho1": "أصوات طبيعية من متصفحك بست لغات", "speetcho2": "اضبط السرعة والنبرة والصوت وتابع كلمة بكلمة", "speetcho3": "سجّل الكلام وأعد تشغيله", "hexfileviewer1": "يحلل كل سجل: العنوان والنوع والبيانات ومجموع التحقق", "hexfileviewer2": "يشرح كل نوع من السجلات", "hexfileviewer3": "يكتشف نموذج الذاكرة الخطي أو المقسّم", "numberconverter1": "ثنائي وعشري وثماني وسداسي عشري ونص", "numberconverter2": "حوّل في أي اتجاه", "numberconverter3": "نتائج فورية", "privH": "الخصوصية", "p1": "لا حسابات ولا تتبع ولا ملفات تعريف ارتباط منا.", "p2": "كل ما تدخله يُعالج في متصفحك ولا يُرسل إلى أي خادم.", "p3": "احفظ نتائجك قبل مغادرة الصفحة؛ لا يتم تخزين شيء لك.", "faqH": "الأسئلة الشائعة", "q1": "هل هو مجاني؟", "a1": "نعم. إنها مجموعة أدوات شخصية وليست منتجًا تجاريًا.", "q2": "هل أحتاج إلى حساب؟", "a2": "لا.", "q3": "هل تُرفع بياناتي؟", "a3": "لا. كلمات المرور ورموز QR والوصفات والتسجيلات تبقى في متصفحك.", "q4": "هل يمكنني الاعتماد عليه؟", "a4": "استخدمه على مسؤوليتك. لا توجد ضمانات بشأن الأمان أو الموثوقية أو الملاءمة لأي غرض.", "q5": "هل يعمل على هاتفي؟", "a5": "نعم. كل تطبيق مصمم ليناسب شاشة الهاتف.", "closeH": "جرّب تطبيقًا اليوم", "lead2": "أدوات بسيطة تعمل في متصفحك. لا يتم تخزين أو إرسال أي شيء.", "disclaimer": "هذه المنصة ليست منتجًا تجاريًا. لا توجد أي ضمانات بشأن الأمان أو الموثوقية أو الملاءمة لأي غرض.", "n_timer": "المؤقّت", "d_timer": "بومودورو ومؤقّت وساعة إيقاف", "n_tipsplitter": "البقشيش والفاتورة", "d_tipsplitter": "أضف بقشيشًا وقسّم الفاتورة", "n_randompicker": "الاختيار العشوائي والنرد", "d_randompicker": "ارمِ النرد واقلب العملة واختر اسمًا"}};
+</script>
+<script src="./assets/ds/i18n.js"></script>
 </body>
-
 </html>
